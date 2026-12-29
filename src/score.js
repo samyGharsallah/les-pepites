@@ -9,7 +9,7 @@ export function score(x){
  const budgetPoints=possible>limit?0:round(15*(c.box<=target?1:0.65+0.35*clamp((limit-c.box)/Math.max(1,limit-target))));
  const zone=x.location==='outside'&&(/^Cannes\b|^Golfe-Juan\b|^Vallauris\b|^Le Cannet\b|^Mougins\b/.test(x.title))?'cannes':x.location;
  let vals=[
-  [x.pool==='yes'?25:x.pool==='unknown'?8:0,x.pool==='yes'?'Accès annoncé':x.pool==='unknown'?'Accès à confirmer':'Pas de piscine'],
+  [x.pool==='yes'?25:x.pool==='unknown'?8:0,x.pool==='yes'?'Piscine annoncée':x.pool==='unknown'?'Accès à confirmer':'Pas de piscine'],
   [x.climate==='yes'?20:x.climate==='unknown'?5:0,x.climate==='yes'?'Climatisation annoncée':x.climate==='unknown'?'Climatisation non confirmée':'Absente'],
   [x.area<32?0:round(7+8*clamp((x.area-32)/14)),x.area+' m² habitables annoncés'+(x.area>45?' · bonus >45 m²':'')],
   [budgetPoints,Math.round(c.box*100)/100+' € avec box / '+limit+' € tout compris max · '+bonus+'/5 bonus'],
@@ -28,7 +28,7 @@ export function score(x){
  if(zone==='outside')blockers.push('Hors zone');
  if(zone==='inland'&&!x.exceptional)checks.push('Vrai gain dans l’arrière-pays');
  if(x.lease==='no')blockers.push('Bail non annuel');else if(x.lease!=='yes')checks.push('Bail à l’année');
- if(x.availability==='no')blockers.push('Annonce retirée');else if(x.availability!=='yes')checks.push('Disponibilité réelle');
+ if(x.availability==='paused')blockers.push('Annonce en pause');else if(x.availability==='no')blockers.push('Annonce retirée');else if(x.availability!=='yes')checks.push('Disponibilité réelle');
  if(x.archived&&!blockers.length&&!/^Hors zone|^Hors budget/i.test(x.status||''))blockers.push('Annonce archivée / à surveiller');
  let cap=blockers.length?49:checks.length?84:100;
  return {value:Math.min(raw,cap),raw,details,blockers,checks,cap,limit,grade:blockers.length?'Écartée':checks.length?'Provisoire':'Compatible'};
