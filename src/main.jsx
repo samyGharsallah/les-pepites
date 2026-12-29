@@ -1,30 +1,14 @@
-import {loadPrivate,getImage} from './pages.js';const pages=import.meta.env.MODE==='pages';let readFile;
+const pages=import.meta.env.MODE==='pages';
 import React,{useEffect,useMemo,useState,useRef} from 'react';import{createRoot}from'react-dom/client';import{score,costs}from'./score.js';import'./styles.css';
 const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
 const short=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);
 const key=pages?"pepites:"+location.pathname:'pepites-v1'; const pathPrefix=window.location.pathname.match(/^\/v\/[a-zA-Z0-9_-]+(?=\/|$)/)?.[0]||'';const localUrl=u=>u?.startsWith('/')?pathPrefix+u:u;
-function BasePhoto({src,alt='',...rest}){const[failed,F]=useState(false);useEffect(()=>F(false),[src]);return !src||failed?<span className="missing">Photo indisponible</span>:<img src={localUrl(src)} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>F(true)} {...rest}/>}
+function Photo({src,alt='',...rest}){const[failed,F]=useState(false);useEffect(()=>F(false),[src]);return !src||failed?<span className="missing">Photo indisponible</span>:<img src={localUrl(src)} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>F(true)} {...rest}/>}
 function Badge({value,yes,unknown,no}){return <span className={'pill '+(value==='yes'?'ok':value==='no'?'bad':'maybe')}>{value==='yes'?'✓ '+yes:value==='no'?no:'? '+unknown}</span>}
-function Photo({src,...props}){
- const ref=useRef(null),[url,setUrl]=useState(null)
- useEffect(()=>{
- if(!pages||!src)return
- let active=true,blob
- const observer=new IntersectionObserver(entries=>{
- if(!entries.some(x=>x.isIntersecting))return
- observer.disconnect()
- getImage(src,readFile).then(u=>{if(active){blob=u;setUrl({src,u})}else URL.revokeObjectURL(u)}).catch(()=>{if(active)setUrl({src,u:null})})
- },{rootMargin:'300px'})
- if(ref.current)observer.observe(ref.current)
- return()=>{active=false;observer.disconnect();if(blob)URL.revokeObjectURL(blob)}
- },[src])
- if(!pages||!src)return <BasePhoto src={src} {...props}/>
- return url?.src===src?<BasePhoto key={src} src={url.u} {...props}/>:<span ref={ref} className="missing">Chargement…</span>
-}
 function App(){
  const[data,D]=useState(null),[error,E]=useState(''),[mode,M]=useState('active'),[sort,S]=useState('score'),[query,Q]=useState(''),[saved,SV]=useState(()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return{}}}),[gallery,G]=useState(null),[detail,DT]=useState(null),[help,H]=useState(false),[sync,SY]=useState(false);
  const pos=useRef(null);const opener=useRef(null);
- const refresh=async()=>{try{if(pages){const result=await loadPrivate();readFile=result.read;D(result.data);E("");return}let r=await fetch(localUrl('/listings.json'),{cache:'no-store'});if(!r.ok)throw Error('Données indisponibles');D(await r.json());E('')}catch(e){E(e.message)}};
+ const refresh=async()=>{try{let r=await fetch(pages?'./listings.json':localUrl('/listings.json'),{cache:'no-store'});if(!r.ok)throw Error('Données indisponibles');D(await r.json());E('')}catch(e){E(e.message)}};
  useEffect(()=>{refresh();if(pages)return;fetch(localUrl('/api/preferences'),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x&&typeof x==='object'){SV(x);SY(true)}}).catch(()=>{})},[]);
  useEffect(()=>{localStorage.setItem(key,JSON.stringify(saved))},[saved]);
  function mark(id,patch){const next={...saved,[id]:{...saved[id],...patch}};SV(next);if(sync) fetch(localUrl('/api/preferences'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(next)}).catch(()=>{})}
