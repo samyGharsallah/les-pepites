@@ -3,3 +3,27 @@
 .largephoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.largephoto .missing{position:absolute;inset:0}.cover{overflow:hidden}.photoButton{position:absolute;inset:0}.photoButton img{position:absolute;inset:0}
 
 .tabs{flex-wrap:wrap}.controls{flex-wrap:wrap}.tabs button{white-space:nowrap}
+
+.dates{margin:12px 0 0;padding:10px 0;display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);gap:6px;color:#53675d;font-size:11px}
+.dates div+div{padding-left:12px;border-left:1px solid var(--line)}
+.dates strong{display:block;color:var(--forest);font-size:13px;font-variant-numeric:tabular-nums;margin-top:3px}
+.dates small{grid-column:1/-1;font-size:11px}
+.follow{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:#51645c;font-size:12px}
+.callrow,.miniActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.callrow{justify-content:space-between;min-height:38px}
+.callrow a{color:var(--forest);text-decoration:none}
+.call{display:inline-flex;align-items:center;gap:7px;background:#e6f2e9;border-radius:9px;padding:10px 12px;font-size:15px;font-weight:700}
+.follow .status,.follow .status select{font-size:13px}
+.follow .status select{flex:1;padding:10px;cursor:pointer}
+.miniActions{margin:8px 0}
+.miniActions button{background:#fffcf8;color:#824132;border:1px solid #e8d8cf;flex:1 1 auto;padding:9px 5px;border-radius:8px;font-size:12px}
+.miniActions button:hover{background:#f8e6e2}
+.editline{background:none;border:0;color:var(--forest);font-weight:600;padding:7px 0;font-size:12px}
+.fields{display:grid;gap:9px;margin:6px 0}
+.fields label{min-width:0}
+.fields input,.fields textarea,.trackfilter{display:block;max-width:100%;min-width:0;width:100%;font:inherit;background:white;color:var(--forest);border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:4px}
+.trackfilter{width:auto;font-size:13px}
+.memo{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;margin:6px 0}
+.feedback{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:90;max-width:94vw;width:max-content;background:var(--forest);color:white;padding:10px 15px;border-radius:12px;box-shadow:0 6px 20px #0002;font-size:13px}
+.feedback button{color:white;background:transparent;border:0;text-decoration:underline;padding:8px}
+@media(max-width:650px){.trackfilter{width:100%}.fields input,.fields textarea,.follow .status select{font-size:16px}.miniActions button{min-height:42px}}
