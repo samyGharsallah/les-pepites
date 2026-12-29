@@ -1,0 +1,18 @@
+{
+  "name": "suivi-logement",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite preview --outDir docs --host 127.0.0.1",
+    "build": "vite build --mode pages",
+    "test": "node --test scripts/score.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
